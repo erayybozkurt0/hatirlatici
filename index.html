@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💧 Su Sayacı Görkem :) | Zeynep</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Başlangıcı */
+        :root {
+            --primary-color: #1a73e8; 
+            --secondary-color: #ff4081; 
+            --background-gradient-start: #e0f2f7;
+            --background-gradient-end: #b3e5fc;
+            --glass-color: rgba(255, 255, 255, 0.8);
+            --water-color: #4fc3f7;
+            --text-color: #333;
+            --light-text: #555;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.2);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+            color: var(--text-color);
+            overflow: hidden; 
+            position: relative;
+        }
+
+        .container {
+            background-color: var(--glass-color);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px var(--shadow-dark);
+            padding: 40px;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive; 
+            color: var(--primary-color); 
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px var(--shadow-light);
+        }
+
+        p {
+            font-size: 1.15em;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .water-glass-container {
+            width: 120px;
+            height: 180px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            border-radius: 0 0 40px 40px;
+            margin: 30px auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 2; /* Bardağın üstünde damla olması için z-index */
+        }
+
+        .water-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%; 
+            background: linear-gradient(to top, var(--water-color) 0%, #81d4fa 100%);
+            transition: height 1s ease-out;
+            border-radius: 0 0 35px 35px;
+        }
+
+        /* YENİ: Bardağa düşen ana su damlası animasyonu */
+        .main-water-drop {
+            position: absolute;
+            top: -30px; /* Bardağın üstünden başlar */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px; /* Daha belirgin damla */
+            height: 18px;
+            background-color: var(--water-color);
+            border-radius: 50%;
+            opacity: 0;
+            animation: main-drop-fall 2.5s ease-in infinite; /* Bardağa düşme animasyonu */
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.6);
+            z-index: 3; /* Bardağın üstünde olsun */
+            animation-delay: 1s; /* İlk başta hemen başlamasın */
+        }
+
+        @keyframes main-drop-fall {
+            0% { top: -30px; opacity: 0; transform: translateX(-50%) scale(0.5); }
+            20% { opacity: 1; transform: translateX(-50%) scale(1); }
+            80% { top: 180px; opacity: 0.8; transform: translateX(-50%) scale(0.8); } /* Bardağın dibine insin */
+            100% { top: 180px; opacity: 0; transform: translateX(-50%) scale(0.5); }
+        }
+
+        button {
+            padding: 12px 28px;
+            background: linear-gradient(45deg, var(--primary-color) 0%, #64b5f6 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px var(--shadow-dark);
+            background: linear-gradient(45deg, #42a5f5 0%, #90caf9 100%);
+        }
+
+        .gorkem-note {
+            font-family: 'Pacifico', cursive;
+            color: var(--secondary-color); 
+            margin-top: 30px;
+            display: block;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        /* Arka plan damlaları (önceki "baloncuklar", şimdi daha çok damla gibi) */
+        .background-drop {
+            position: absolute;
+            background-color: rgba(79, 195, 247, 0.35); /* Biraz daha opak */
+            border-radius: 50%;
+            animation: bg-drop-flow 20s linear infinite;
+            z-index: 1; /* Konteynerin ve ana damlanın arkasında olsun */
+            box-shadow: 0 0 5px rgba(0, 188, 212, 0.2); /* Hafif gölge */
+        }
+
+        @keyframes bg-drop-flow {
+            0% { transform: translateY(-100px) scale(0); opacity: 0; }
+            20% { opacity: 0.7; transform: translateY(0px) scale(1); }
+            80% { opacity: 0.3; transform: translateY(calc(100vh + 100px)) scale(0.8); }
+            100% { transform: translateY(calc(100vh + 200px)) scale(0.5); opacity: 0; }
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.body;
+            // Arka plan damlaları
+            for (let i = 0; i < 15; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('background-drop');
+                drop.style.left = `${Math.random() * 100}vw`;
+                drop.style.width = `${Math.random() * 20 + 10}px`;
+                drop.style.height = drop.style.width;
+                drop.style.animationDelay = `${Math.random() * 10}s`;
+                body.appendChild(drop);
+            }
+        });
+    </script>
+
+    <div class="container">
+        <h1>Su Sayacı Görkem :)</h1>
+        
+        <p id="reminderText">
+            Benden sana küçük bir hatırlatma. Hadi bakalım su içme zamanııı 💧
+        </p>
+        
+        <div class="water-glass-container">
+            <div class="water-fill" id="waterFill"></div>
+            <div class="main-water-drop"></div>
+        </div>
+        
+        <button id="drinkButton">Bir Yudum İçtim ✅</button>
+
+        <span class="gorkem-note">Gönderen : Görkem </span>
+    </div>
+
+    <audio id="waterSound" src="https://www.soundjay.com/misc/sounds/water-drop-1.mp3" preload="auto"></audio>
+    
+    <script>
+        // JavaScript Başlangıcı
+        const waterFill = document.getElementById('waterFill');
+        const drinkButton = document.getElementById('drinkButton');
+        const reminderText = document.getElementById('reminderText');
+        const waterSound = document.getElementById('waterSound');
+
+        let currentWaterLevel = 0; 
+        const maxWaterLevel = 100;
+        const waterIncreasePerClick = 20; 
+
+        // SİZİN ÖZEL MESAJLARINIZ BURADA:
+        const messages = [
+            "E hadi birkaç yudum daha, az oldu 😊",
+            "Aklına nar gelsin 🥑",
+            "Çiğdemle birlikte su içme vakti 🐈‍⬛",
+            "Hadi Zeynep'cim uçak geliyooo. Bir yudum daha alıp kendini şımart. 🫀",
+            "Su içme zamanıııııı 💧" 
+        ];
+        let messageIndex = -1; 
+
+        function updateReminderMessage() {
+            messageIndex = (messageIndex + 1) % messages.length;
+            reminderText.innerHTML = messages[messageIndex];
+        }
+
+        drinkButton.addEventListener('click', () => {
+            currentWaterLevel += waterIncreasePerClick;
+            if (currentWaterLevel > maxWaterLevel) {
+                currentWaterLevel = maxWaterLevel; 
+            }
+            waterFill.style.height = `${currentWaterLevel}%`;
+            
+            if (waterSound.paused) {
+                 waterSound.play().catch(e => console.log("Ses çalma hatası:", e)); 
+            } else {
+                 waterSound.currentTime = 0; 
+                 waterSound.play().catch(e => console.log("Ses çalma hatası:", e));
+            }
+
+            if (currentWaterLevel < maxWaterLevel) {
+                updateReminderMessage();
+            }
+            
+            if (currentWaterLevel === maxWaterLevel) {
+                // TAMAMLANMA MESAJI GÜNCELLENDİ
+                reminderText.innerHTML = "Şimdilik hedefimizi tamamladık bunu tekrar attığımda yine iç olur mu 🎉";
+                drinkButton.textContent = "Tamamlandı! 😊";
+                drinkButton.disabled = true;
+                setTimeout(() => { 
+                    currentWaterLevel = 0;
+                    waterFill.style.height = '0%';
+                    drinkButton.textContent = "Bir Yudum İçtim ✅";
+                    drinkButton.disabled = false;
+                    // Başlangıç mesajını geri yükle
+                    reminderText.innerHTML = "Benden sana küçük bir hatırlatma. Hadi bakalım su içme zamanııı 💧";
+                    messageIndex = -1; 
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>
